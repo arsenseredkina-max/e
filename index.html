@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="RUST RED — демонстрационный проект интерфейса с виртуальными предметами Rust.">
+  <title>RUSTFORGE — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="RUST RED">
+        <span class="brand-mark">R</span><span>RUST<span class="red">FORGE</span><small>DEMO PLATFORM</small></span>
+      </a>
+      <div class="side-label">МЕНЮ</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="cases"><span>▦</span> Кейсы</button>
+        <button class="nav-link" data-page="upgrade"><span>↗</span> Апгрейд</button>
+        <button class="nav-link" data-page="inventory"><span>▤</span> Инвентарь <b id="inventoryCount">0</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="pulse"></span><div><b>ДЕМО-РЕЖИМ</b><small>Без платежей и вывода</small></div></div>
+        <div class="side-foot">RUST RED © 2026<br>Неофициальный фан-проект.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Открыть меню">☰</button>
+        <div class="crumb"><span>ПЛАТФОРМА</span><i>/</i><b id="crumbName">КЕЙСЫ</b></div>
+        <div class="top-actions">
+          <div class="demo-pill"><span class="pulse"></span> DEMO</div>
+          <div class="points"><span class="coin">◆</span><span id="points">1 000</span><small>ОЧКОВ</small></div>
+          <div class="account-area">
+            <button class="steam-login" id="steamLogin">↗ ВОЙТИ ЧЕРЕЗ STEAM</button>
+            <div class="account-card" id="accountCard" hidden>
+              <img id="steamAvatar" alt="Аватар Steam">
+              <div class="account-meta"><b id="steamName">Игрок</b><small id="steamId"></small></div>
+              <button id="dailyBonus" class="bonus-btn">БОНУС +100</button>
+              <button id="steamLogout" class="logout-btn">ВЫЙТИ</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-cases">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> RUST RED / CASE LAB</div>
+            <h1>ОТКРОЙ СВОЙ<br><em>АРСЕНАЛ</em></h1>
+            <p>Тестируй механику открытия кейсов в безопасном демо-режиме. Все предметы и очки виртуальные.</p>
+            <button class="primary-btn" id="scrollCases">ВЫБРАТЬ КЕЙС <span>↘</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-glow"></div>
+            <div class="crate"><div class="crate-top"></div><div class="crate-front"><span>R</span><b>SUPPLY<br>DROP</b><i>RR-07</i></div><div class="crate-side"></div></div>
+            <div class="hero-tag">FIELD<br>TEST <b>07</b></div>
+          </div>
+          <div class="hero-index">01 <span>/ 03</span></div>
+        </div>
+
+        <div class="section-head" id="caseList"><div><div class="eyebrow">ВЫБЕРИ КОНТЕЙНЕР</div><h2>ДОСТУПНЫЕ КЕЙСЫ</h2></div><span class="section-hint">ВСЕ ОТКРЫТИЯ БЕСПЛАТНЫЕ</span></div>
+        <div class="case-grid" id="casesGrid"></div>
+        <div class="info-strip"><span class="info-icon">i</span><p><b>Это демонстрация.</b> Очки и предметы не имеют денежной стоимости, не продаются и не выводятся. Открытия бесплатные.</p></div>
+      </section>
+
+      <section class="page" id="page-upgrade">
+        <div class="page-heading"><div class="eyebrow">RUST RED / WORKSHOP</div><h1>АПГРЕЙД <em>ПРЕДМЕТОВ</em></h1><p>Попробуй улучшение предметов за виртуальные очки. Никаких реальных ставок.</p></div>
+        <div class="upgrade-layout">
+          <div class="upgrade-panel">
+            <div class="panel-top"><span>01 / ВЫБОР ПРЕДМЕТА</span><span class="muted">ИЗ ИНВЕНТАРЯ</span></div>
+            <div class="item-slot" id="sourceSlot"><div class="slot-plus">＋</div><b>ВЫБЕРИ ПРЕДМЕТ</b><small>Нажми на карточку ниже</small></div>
+            <div class="slot-caption">ТВОЙ ПРЕДМЕТ</div>
+            <div class="arrow-down">↓</div>
+            <div class="item-slot target-slot" id="targetSlot"><div class="target-icon">✦</div><b>ЦЕЛЕВОЙ УРОВЕНЬ</b><small>Выбери предмет для улучшения</small></div>
+            <div class="slot-caption">ЦЕЛЬ АПГРЕЙДА</div>
+            <div class="chance-row"><span>Шанс успеха</span><b id="chanceValue">—</b></div>
+            <div class="meter"><span id="chanceMeter"></span></div>
+            <button class="primary-btn full" id="upgradeBtn" disabled>ВЫБРАТЬ ПРЕДМЕТЫ</button>
+            <p class="tiny-note">Результат — только игровая симуляция. Не использует деньги.</p>
+          </div>
+          <div class="upgrade-select">
+            <div class="panel-top"><span>02 / МОИ ПРЕДМЕТЫ</span><span class="muted" id="upgradeItemCount">0 ПРЕДМЕТОВ</span></div>
+            <div class="select-grid" id="upgradeInventory"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-inventory">
+        <div class="page-heading"><div class="eyebrow">RUST RED / STORAGE</div><h1>ТВОЙ <em>ИНВЕНТАРЬ</em></h1><p>Коллекция виртуальных предметов, полученных в демо-кейсах.</p></div>
+        <div class="inventory-toolbar"><div><b id="invTotal">0 ПРЕДМЕТОВ</b><small>ЛИЧНАЯ КОЛЛЕКЦИЯ</small></div><button class="ghost-btn" id="sortInventory">СОРТИРОВАТЬ ↕</button></div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+        <div class="empty-state" id="emptyInventory"><div class="empty-box">▤</div><h3>ЗДЕСЬ ПОКА ПУСТО</h3><p>Открой бесплатный демо-кейс, чтобы получить первый предмет.</p><button class="primary-btn" data-goto="cases">К КЕЙСАМ</button></div>
+      </section>
+
+      <footer><span>RUST<span class="red">FORGE</span> / DEMO</span><span>ФАН-ПРОЕКТ · НЕ СВЯЗАН С FACEPUNCH</span><span>© 2026</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="auth-note" id="authNote" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button>
+      <div class="eyebrow">CASE OPENING / RESULT</div><div class="result-rarity" id="resultRarity">RARE ITEM</div>
+      <div class="result-art" id="resultArt">✦</div><h2 id="resultName">ITEM NAME</h2><p id="resultDesc">Предмет добавлен в демо-инвентарь.</p>
+      <button class="primary-btn full" id="resultDone">ЗАБРАТЬ ПРЕДМЕТ</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
